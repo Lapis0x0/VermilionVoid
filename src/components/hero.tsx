@@ -11,6 +11,7 @@ const phraseSources = [
   "认可的[表征]/不等于认可本身",
   "真实不会/[自动]呈现",
   "被用到的{\u2002}/一定[读得到]",
+  "指着混沌说{\u2002}/这里有[一道题]",
 ]
 
 type Segment = { text: string; kind: "plain" | "hl" | "desk" | "br" }
