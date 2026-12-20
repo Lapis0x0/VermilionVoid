@@ -1,10 +1,11 @@
 import rss from "@astrojs/rss"
 import type { APIContext } from "astro"
 import MarkdownIt from "markdown-it"
+import cjkFriendly from "markdown-it-cjk-friendly"
 import sanitizeHtml from "sanitize-html"
 import { getSortedThoughts } from "@/lib/thoughts"
 
-const parser = new MarkdownIt()
+const parser = new MarkdownIt().use(cjkFriendly)
 
 function stripInvalidXmlChars(str: string): string {
   return str.replace(

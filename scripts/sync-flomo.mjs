@@ -153,7 +153,10 @@ function htmlToMarkdown(html) {
     marker = null
   }
 
-  for (const m of html.matchAll(/<(\/?)([a-z0-9]+)([^>]*)>|([^<]+)/gi)) {
+  // flomo may split one bold run into adjacent tags, which would turn into a literal `****`.
+  const merged = html.replace(/<\/(strong|b|em|i|s|del)><\1>/gi, "")
+
+  for (const m of merged.matchAll(/<(\/?)([a-z0-9]+)([^>]*)>|([^<]+)/gi)) {
     if (m[4] !== undefined) {
       cur += decodeEntities(m[4])
       continue

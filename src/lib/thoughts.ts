@@ -1,9 +1,11 @@
 import { getCollection, type CollectionEntry } from "astro:content"
 import MarkdownIt from "markdown-it"
+import cjkFriendly from "markdown-it-cjk-friendly"
 
 export type ThoughtEntry = CollectionEntry<"thoughts">
 
-const md = new MarkdownIt()
+// 让「。**对」这类中文标点旁的加粗能正常闭合
+const md = new MarkdownIt().use(cjkFriendly)
 
 const formatDate = (date?: Date) => {
   if (!date) return ""

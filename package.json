@@ -63,6 +63,7 @@
     "katex": "^0.16.22",
     "lucide-react": "^0.454.0",
     "markdown-it": "^14.1.0",
+    "markdown-it-cjk-friendly": "^3.0.0",
     "mdast-util-to-string": "^4.0.0",
     "pagefind": "^1.4.0",
     "react": "19.2.0",
