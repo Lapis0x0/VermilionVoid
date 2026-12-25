@@ -82,6 +82,7 @@ const siteInfoText = [
                         height={320}
                         loading="lazy"
                         decoding="async"
+                        referrerpolicy="no-referrer"
                         onerror="this.closest('[data-friend-card]')?.setAttribute('data-no-avatar', ''); this.remove(); window.dispatchEvent(new Event('friend-avatar-error'))"
                       />
                     ) : null}
